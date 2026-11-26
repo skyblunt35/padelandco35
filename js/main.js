@@ -226,14 +226,19 @@ function initCounters() {
    qui commence (simplification volontaire, largement suffisante).
    ============================================================ */
 const SCHEDULE = {
-  0: [9, 23],  // dimanche
-  1: [10, 23], // lundi
-  2: [10, 23], // mardi
-  3: [10, 23], // mercredi
-  4: [10, 24], // jeudi
-  5: [10, 24], // vendredi
-  6: [9, 23],  // samedi
+  0: [9, 21],  // dimanche
+  1: [11, 24], // lundi
+  2: [11, 24], // mardi
+  3: [10, 24], // mercredi
+  4: [11, 24], // jeudi
+  5: [11, 24], // vendredi
+  6: [9, 21],  // samedi
 };
+
+// Hors horaires du club-house, les pistes restent accessibles en autonomie
+// (avec un code) de 5h à minuit, tous les jours : 5h -> ouverture chaque matin,
+// et 21h -> minuit le week-end.
+const AUTONOMIE = [5, 24];
 
 function initHours() {
   const now = new Date();
@@ -241,9 +246,9 @@ function initHours() {
   const [opens, closes] = SCHEDULE[day];
   const fmtHour = (h) => (h === 24 ? 'minuit' : `${h}h`);
 
-  // Surligne la ligne du jour dans le tableau (page contact)
-  const row = $(`.hours tr[data-day="${day}"]`);
-  if (row) row.classList.add('is-today');
+  // Surligne le jour courant (tableau de la page contact + horaires de l'accueil)
+  $$(`.hours tr[data-day="${day}"], .horaires__jour[data-day="${day}"]`)
+    .forEach((el) => el.classList.add('is-today'));
 
   // Horaires du jour en toutes lettres (accueil)
   $$('[data-today-hours]').forEach((el) => {
@@ -256,22 +261,24 @@ function initHours() {
 
   const hourNow = now.getHours() + now.getMinutes() / 60;
 
-  let text, isOpen;
+  // Trois états : club-house ouvert / accès en autonomie (code) / fermé
+  let text, etat;
   if (hourNow >= opens && hourNow < closes) {
-    isOpen = true;
-    text = `Ouvert en ce moment · ferme à ${fmtHour(closes)}`;
-  } else if (hourNow < opens) {
-    isOpen = false;
-    text = `Fermé · ouvre aujourd'hui à ${fmtHour(opens)}`;
+    etat = 'is-open';
+    text = `Club-house ouvert · ferme à ${fmtHour(closes)}`;
+  } else if (hourNow >= AUTONOMIE[0] && hourNow < AUTONOMIE[1]) {
+    etat = 'is-auto';
+    text = hourNow < opens
+      ? `Accès en autonomie · club-house à ${fmtHour(opens)}`
+      : `Accès en autonomie jusqu'à ${fmtHour(AUTONOMIE[1])}`;
   } else {
-    isOpen = false;
-    const tomorrow = SCHEDULE[(day + 1) % 7];
-    text = `Fermé · réouvre demain à ${fmtHour(tomorrow[0])}`;
+    etat = 'is-closed';
+    text = `Fermé · accès en autonomie dès ${fmtHour(AUTONOMIE[0])}`;
   }
 
   badges.forEach((badge) => {
     badge.textContent = text;
-    badge.classList.add(isOpen ? 'is-open' : 'is-closed');
+    badge.classList.add(etat);
     badge.hidden = false;
   });
 }

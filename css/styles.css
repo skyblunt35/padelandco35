@@ -1373,6 +1373,7 @@ body.menu-open { overflow: hidden; }
 }
 .open-badge.is-open { background: rgba(30, 124, 53, .12); color: var(--green); }
 .open-badge.is-closed { background: rgba(180, 35, 24, .1); color: var(--red); }
+.open-badge.is-auto { background: rgba(43, 59, 224, .09); color: var(--blue); }
 
 /* Tableau des horaires */
 .hours {
@@ -1842,6 +1843,70 @@ body.menu-open { overflow: hidden; }
 .cours-card__note a { color: var(--blue); font-weight: 600; }
 .cours-teaser__more { margin-top: 1.8rem; text-align: center; }
 
+/* Horaires du club-house (accueil) : jour courant surligné par main.js */
+.horaires__grid { display: grid; gap: 2rem; }
+@media (min-width: 900px) {
+  .horaires__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+}
+.horaires__head .section__title { margin-top: .9rem; }
+.horaires__lede { margin-top: 1rem; max-width: 40ch; color: var(--slate); font-size: 1.02rem; }
+.horaires__head .open-badge { margin-top: 1.3rem; }
+
+.horaires__jours {
+  display: grid;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.horaires__jour {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .78rem 1.25rem;
+  font-size: .98rem;
+}
+.horaires__jour + .horaires__jour { border-top: 1px solid var(--line); }
+.horaires__jour span { color: var(--slate); font-weight: 500; }
+.horaires__jour strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.horaires__jour.is-today { background: var(--navy-900); border-top-color: var(--navy-900); }
+.horaires__jour.is-today span,
+.horaires__jour.is-today strong { color: var(--white); }
+.horaires__jour.is-today span::after {
+  content: "aujourd'hui";
+  margin-left: .6em;
+  padding: .18em .6em;
+  background: var(--volt);
+  color: var(--navy-900);
+  border-radius: var(--r-pill);
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+
+/* Encart « i » : accès en autonomie */
+.horaires__info {
+  display: flex; align-items: flex-start; gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: rgba(43, 59, 224, .07);
+  border: 1px solid rgba(43, 59, 224, .16);
+  border-radius: var(--r-md);
+}
+.horaires__info-icone {
+  display: inline-grid; place-content: center; flex: none;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--blue); color: var(--white);
+}
+.horaires__info-icone .icon { width: 20px; height: 20px; }
+.horaires__info p { font-size: .95rem; line-height: 1.55; color: var(--ink); }
+.horaires__info strong { display: block; margin-bottom: .15rem; }
+.horaires__info a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+
+/* Note sous le tableau des horaires (page contact) */
+.hours__note { margin-top: .8rem; max-width: 21rem; font-size: .88rem; line-height: 1.5; color: var(--slate); }
+
 /* L'affiche du moment (accueil) : affiche cliquable (lightbox) + texte */
 .affiche-moment__grid { display: grid; gap: 2.4rem; align-items: center; justify-items: center; }
 @media (min-width: 900px) {
@@ -2174,6 +2239,7 @@ html.js [data-reveal].is-visible {
 .home-contact .open-badge { margin: .2rem 0 0; }
 .home-contact .open-badge.is-open { background: rgba(123, 228, 149, .14); color: #8FE8A4; }
 .home-contact .open-badge.is-closed { background: rgba(255, 130, 118, .14); color: #FFA198; }
+.home-contact .open-badge.is-auto { background: rgba(217, 241, 76, .14); color: var(--volt); }
 
 /* ---- "Continuer la visite" (bas des pages internes) ---- */
 .next-page { background: var(--white); border-top: 1px solid var(--line); }

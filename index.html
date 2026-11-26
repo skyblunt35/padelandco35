@@ -70,9 +70,9 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 48.327362, "longitude": -1.848414 },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday"], "opens": "10:00", "closes": "23:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday"], "opens": "10:00", "closes": "00:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "23:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Thursday", "Friday"], "opens": "11:00", "closes": "00:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday"], "opens": "10:00", "closes": "00:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "21:00" }
     ],
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "17", "bestRating": "5" },
     "sameAs": [
@@ -123,6 +123,7 @@
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2.4c-5.27 0-9.56 4.29-9.56 9.56 0 1.69.44 3.33 1.28 4.78L2.4 21.6l4.98-1.3a9.5 9.5 0 0 0 4.66 1.19h.01c5.27 0 9.55-4.29 9.55-9.56 0-2.55-.99-4.95-2.8-6.76a9.5 9.5 0 0 0-6.76-2.8zm0 17.5h-.01a7.9 7.9 0 0 1-4.03-1.11l-.29-.17-2.99.78.8-2.92-.19-.3a7.9 7.9 0 0 1-1.21-4.22c0-4.38 3.56-7.94 7.94-7.94 2.12 0 4.11.83 5.61 2.33a7.88 7.88 0 0 1 2.32 5.61c0 4.38-3.56 7.94-7.95 7.94zm4.36-5.95c-.24-.12-1.42-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.19-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.77-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.63.3-.22.24-.83.81-.83 1.98s.85 2.3.97 2.46c.12.16 1.68 2.57 4.07 3.6.57.25 1.01.39 1.36.5.57.18 1.09.16 1.5.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21M8.5 11h5M11 8.5v5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></symbol>
   </svg>
 
   <!-- ============================================================
@@ -454,6 +455,49 @@
     </section>
 
     <!-- ============================================================
+         HORAIRES DU CLUB-HOUSE — juste après les chiffres clés (« 7j/7 ») :
+         le détail jour par jour + l'accès en autonomie avec un code.
+         Le jour courant est surligné par main.js (data-day), le badge
+         « ouvert / autonomie / fermé » aussi.
+         ============================================================ -->
+    <section class="section section--white horaires" id="horaires" aria-labelledby="horaires-title">
+      <div class="container horaires__grid">
+        <header class="horaires__head" data-reveal>
+          <p class="section__label"><span aria-hidden="true">★</span>Horaires</p>
+          <h2 class="section__title section__title--sm" id="horaires-title">Le club-house, 7 jours sur 7</h2>
+          <p class="horaires__lede">
+            Jusqu'à minuit en semaine, de 9h à 21h le week-end. Et pour les lève-tôt,
+            les pistes sont accessibles dès&nbsp;5h.
+          </p>
+          <p class="open-badge" hidden></p>
+        </header>
+
+        <div class="horaires__body" data-reveal style="--d:.08s">
+          <ul class="horaires__jours" aria-label="Horaires du club-house, jour par jour">
+            <li class="horaires__jour" data-day="1"><span>Lundi</span><strong>11h – minuit</strong></li>
+            <li class="horaires__jour" data-day="2"><span>Mardi</span><strong>11h – minuit</strong></li>
+            <li class="horaires__jour" data-day="3"><span>Mercredi</span><strong>10h – minuit</strong></li>
+            <li class="horaires__jour" data-day="4"><span>Jeudi</span><strong>11h – minuit</strong></li>
+            <li class="horaires__jour" data-day="5"><span>Vendredi</span><strong>11h – minuit</strong></li>
+            <li class="horaires__jour" data-day="6"><span>Samedi</span><strong>9h – 21h</strong></li>
+            <li class="horaires__jour" data-day="0"><span>Dimanche</span><strong>9h – 21h</strong></li>
+          </ul>
+
+          <div class="horaires__info">
+            <span class="horaires__info-icone" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+            <p>
+              <strong>Envie de jouer en dehors de ces horaires&nbsp;?</strong>
+              Tu peux aussi réserver une partie entre 5h et l'ouverture, tous les jours,
+              et entre 21h et minuit le week-end&nbsp;: l'accès se fait alors en autonomie,
+              avec un code. Les créneaux disponibles sont sur
+              l'<a href="https://padel-and-co.mymobileapp.fr/installation" target="_blank" rel="noopener">appli</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          À LA UNE (teaser) — le détail vit sur la page Actus
          ============================================================ -->
     <section class="news-strip" id="news" aria-label="Actualité du club">
@@ -748,8 +792,8 @@
           <div>
             <strong>Aujourd'hui</strong>
             <p>
-              Horaires&nbsp;: <span data-today-hours>—</span><br>
-              <a href="contact.html#horaires">Tous les horaires →</a>
+              Club-house&nbsp;: <span data-today-hours>—</span><br>
+              <a href="#horaires">Tous les horaires →</a>
             </p>
             <p class="open-badge" hidden></p>
           </div>
